@@ -9,7 +9,9 @@ services:
     depends_on:
       - mongodb
       - rag_api
-    image: registry.librechat.ai/librechat-ai/librechat-dev:latest
+    build:
+      context: .
+      target: node
     restart: always
     # Shutdown drains provider streams and finalizes runs for up to 60 s before force-exiting;
     # keep this above that budget (the Compose default is 10 s, which kills runs mid-drain).

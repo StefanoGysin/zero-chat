@@ -8,6 +8,9 @@
 
 # Specific patterns to ignore
 data-node
+images
+uploads
+logs
 meili_data*
 librechat*
 Dockerfile*
