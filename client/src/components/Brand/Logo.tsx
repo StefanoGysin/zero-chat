@@ -12,7 +12,7 @@ type LogoProps = {
   className?: string;
   /** Overrides the localized alt text; pass `""` where a title beside the logo names it. */
   alt?: string;
-  /** No login, acompanha o símbolo do fork com o nome configurado. */
+  /** No login, usa a assinatura do tema ou acompanha o ícone com o título personalizado. */
   wordmark?: boolean;
 };
 
@@ -30,20 +30,23 @@ export default function Logo({ className, alt, wordmark = false }: LogoProps) {
     config != null ? config.interface?.logo : { url: boot?.logoUrl, darkUrl: boot?.logoDarkUrl };
   const light = useAuthImage(logo?.url);
   const dark = useAuthImage(logo?.darkUrl);
-  const bundled = useAuthImage(wordmark ? 'assets/zero-chat.svg' : DEFAULT_LOGO);
-
   const title = config?.appTitle?.trim() || DEFAULT_APP_TITLE;
+  const signature = wordmark && title === DEFAULT_APP_TITLE;
+  const icon = wordmark ? 'assets/icon-192x192.png' : DEFAULT_LOGO;
+  const bundled = useAuthImage(signature ? 'assets/zero-chat-claro.webp' : icon);
+  const bundledDark = useAuthImage(signature ? 'assets/zero-chat-escuro.webp' : null);
   const label = alt ?? localize('com_ui_logo', { 0: title });
   const [baseId, base] = light.showImage
     ? (['light', light] as const)
     : (['bundled', bundled] as const);
-  const showDark = dark.showImage;
+  const night = dark.showImage ? dark : bundledDark;
+  const showDark = dark.showImage || (!light.showImage && bundledDark.showImage);
   const image = (id: string, state: AuthImageState, mode?: string) => (
     <img
       key={id}
       src={state.src ?? undefined}
       alt={label}
-      className={cn('object-contain', mode, className)}
+      className={cn('object-contain', className, mode)}
       onError={state.onError}
     />
   );
@@ -53,8 +56,13 @@ export default function Logo({ className, alt, wordmark = false }: LogoProps) {
      image stays in dark mode whatever happens to the light one. */
   return (
     <>
-      {base.showImage && image(baseId, base, showDark ? 'dark:hidden' : undefined)}
-      {wordmark && (!base.showImage || baseId === 'bundled') && (
+      {base.showImage &&
+        image(
+          baseId,
+          base,
+          cn(showDark && 'dark:hidden', wordmark && (light.showImage || !signature) && 'max-h-10'),
+        )}
+      {wordmark && (!base.showImage || (!signature && baseId === 'bundled')) && (
         <span
           role={base.showImage ? undefined : 'img'}
           aria-hidden={base.showImage || undefined}
@@ -68,7 +76,12 @@ export default function Logo({ className, alt, wordmark = false }: LogoProps) {
           {title}
         </span>
       )}
-      {showDark && image('dark', dark, 'hidden dark:block')}
+      {showDark &&
+        image(
+          dark.showImage ? 'dark' : 'signature-dark',
+          night,
+          cn('hidden dark:block', wordmark && dark.showImage && 'max-h-10'),
+        )}
     </>
   );
 }
