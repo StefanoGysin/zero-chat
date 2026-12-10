@@ -101,7 +101,7 @@ function AuthLayout({
       <Banner />
       <BlinkAnimation active={isInitialLoading}>
         <div className="mt-6 flex h-10 w-full items-center justify-center bg-cover px-4">
-          <Logo className="h-full w-full" titleFallback />
+          <Logo className="h-full max-w-full" wordmark />
         </div>
       </BlinkAnimation>
       <div className="absolute inset-s-0 bottom-0 md:m-4">
