@@ -1,3 +1,39 @@
+# Zero Chat
+
+Zero Chat é um fork do [LibreChat](https://github.com/LibreChat-AI/LibreChat). No Windows, o Docker Desktop executa o servidor local e o Microsoft Edge instala o chat como aplicativo.
+
+### Instalar no Windows
+
+Com Git, Docker Desktop em modo de containers Linux e Edge instalados, abra o Docker Desktop. Em um PowerShell, faça uma instalação nova:
+
+```powershell
+git clone https://github.com/StefanoGysin/zero-chat.git
+cd zero-chat
+Copy-Item .env.example .env
+```
+
+O painel administrativo precisa de uma chave de sessão. Gere uma chave no PowerShell com `[guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')`, abra `.env` e cole o valor depois de `ADMIN_PANEL_SESSION_SECRET=`. Guarde esse arquivo para as próximas aberturas.
+
+```powershell
+docker compose up -d --build
+```
+
+A primeira compilação baixa as dependências e pode levar vários minutos. Abra **http://localhost:3080** no Edge. Na tela de login, clique no ícone de instalação na barra de endereços e confirme **Instalar**. Se o ícone não aparecer, abra **… → Aplicativos → Instalar este site como um aplicativo**. Depois, pesquise **Zero Chat** no menu Iniciar e abra o aplicativo por ali. Mantenha o Docker Desktop e os serviços em execução enquanto usa o chat.
+
+### Reabrir e atualizar
+
+Para iniciar os serviços novamente, abra o PowerShell na pasta do clone e execute `docker compose up -d`. Para atualizar uma instalação que acompanha a `main` do fork, feche a janela do chat e execute na mesma pasta:
+
+```powershell
+git pull --ff-only origin main
+docker compose pull --ignore-buildable
+docker compose up -d --build
+```
+
+O Compose atualiza as imagens auxiliares e recompila o chat do seu checkout. Reabra **Zero Chat** pelo mesmo atalho. Mantenha a pasta, o arquivo `.env` e os volumes para conservar seus dados.
+
+## Projeto original e créditos
+
 <p align="center">
   <a href="https://librechat.ai">
     <img src="client/public/assets/logo.svg" height="256">
