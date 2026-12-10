@@ -281,12 +281,12 @@ describe('AuthLayout stability', () => {
 
     const custom = screen.getByRole('img', { name: /Northwind Auth Logo/i });
     expect(custom).toHaveAttribute('src', 'https://cdn.example.com/northwind.svg');
-    expect(custom.parentElement).toHaveClass('h-10');
+    expect(custom).toHaveClass('max-h-10');
 
     fireEvent.error(custom);
 
     const bundled = screen.getByRole('img', { name: /Northwind Auth Logo/i });
-    expect(bundled).toHaveAttribute('src', 'assets/zero-chat.svg');
+    expect(bundled).toHaveAttribute('src', 'assets/icon-192x192.png');
 
     fireEvent.error(bundled);
 
@@ -294,7 +294,7 @@ describe('AuthLayout stability', () => {
     const fallback = screen.getByRole('img', { name: /Northwind Auth Logo/i });
     expect(fallback.tagName).toBe('SPAN');
     expect(fallback).toHaveTextContent('Northwind Auth');
-    expect(fallback.parentElement).toHaveClass('h-10');
+    expect(fallback.parentElement).toHaveClass('h-24');
   });
 
   test('defaults blank appTitle to Zero Chat and never mounts an unsafe configured logo', () => {
@@ -304,16 +304,23 @@ describe('AuthLayout stability', () => {
       interfaceConfig: { logo: { url: 'javascript:alert(1)' } },
     });
 
-    const logo = screen.getByRole('img', { name: /Zero Chat Logo/i });
-    expect(container.querySelectorAll('img')).toHaveLength(1);
-    expect(logo).toHaveAttribute('src', 'assets/zero-chat.svg');
-    expect(screen.getByText('Zero Chat')).toBeVisible();
+    const images = Array.from(container.querySelectorAll('img'));
+    expect(images.map((img) => img.getAttribute('src'))).toEqual([
+      'assets/zero-chat-claro.webp',
+      'assets/zero-chat-escuro.webp',
+    ]);
+    expect(images[0]).toHaveClass('dark:hidden');
+    expect(images[1]).toHaveClass('hidden', 'dark:block');
+    expect(screen.queryByText('Zero Chat')).toBeNull();
+    fireEvent.error(images[0]);
+    fireEvent.error(images[1]);
+    expect(screen.getByRole('img', { name: /Zero Chat Logo/i })).toHaveTextContent('Zero Chat');
   });
 
   test('retries the bundled logo as a new image when the configured one is the same file and fails', () => {
     const { container } = setup({
       pathname: '/login',
-      interfaceConfig: { logo: { url: 'assets/zero-chat.svg' } },
+      interfaceConfig: { logo: { url: 'assets/icon-192x192.png' } },
     });
     const configured = container.querySelector('img') as HTMLImageElement;
 
@@ -348,6 +355,23 @@ describe('AuthLayout stability', () => {
     } finally {
       delete window.__LIBRECHAT_CONFIG__;
     }
+  });
+
+  test('mantém a imagem clara do administrador nos dois temas quando a escura falha', () => {
+    const { container } = setup({
+      appTitle: 'Zero Chat',
+      interfaceConfig: { logo: { url: '/marca/clara.png', darkUrl: '/marca/escura.png' } },
+    });
+    const [light, dark] = Array.from(container.querySelectorAll('img'));
+    fireEvent.error(dark);
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(light).not.toHaveClass('dark:hidden');
+    expect(light).toHaveAttribute('src', '/marca/clara.png');
+    fireEvent.error(light);
+    expect(container.querySelector('img.dark\\:block')).toHaveAttribute(
+      'src',
+      'assets/zero-chat-escuro.webp',
+    );
   });
 
   test('keeps the logo img mounted across parent re-renders with the same source', () => {
