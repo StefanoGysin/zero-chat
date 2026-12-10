@@ -95,7 +95,7 @@ export const defaultTheme: IThemeRGB = {
   'rgb-text-tooltip': '33 33 33', // matching text-primary
   'rgb-alert-error-fill': '254 242 242', // matching status-error-subtle
   'rgb-alert-error-border': '252 165 165', // matching status-error-border
-  'rgb-surface-canvas': '247 247 248', // matching surface-primary-alt
+  'rgb-surface-canvas': '254 239 214', // #feefd6, fundo da assinatura clara
   'rgb-surface-user-message': '236 236 236', // matching surface-tertiary
   'rgb-surface-card': '247 247 248', // matching surface-secondary
   'rgb-surface-card-hover': '236 236 236', // matching surface-tertiary

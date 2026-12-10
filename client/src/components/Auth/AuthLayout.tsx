@@ -97,7 +97,7 @@ function AuthLayout({
   };
 
   return (
-    <div className="bg-surface-primary relative flex min-h-screen flex-col">
+    <div className="bg-surface-canvas dark:bg-surface-primary relative flex min-h-screen flex-col">
       <Banner />
       <BlinkAnimation active={isInitialLoading}>
         <div className="mt-6 flex h-24 w-full items-center justify-center px-4">
@@ -114,7 +114,7 @@ function AuthLayout({
       >
         <div
           className={cn(
-            'bg-surface-primary overflow-hidden px-6 py-4 sm:rounded-lg',
+            'overflow-hidden px-6 py-4 sm:rounded-lg',
             isTwoFactorSetup ? 'w-11/12 max-w-lg' : 'w-authPageWidth max-w-full sm:max-w-md',
           )}
         >

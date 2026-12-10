@@ -182,7 +182,7 @@ html {
   --text-tooltip: var(--text-primary);
   --alert-error-fill: var(--status-error-subtle);
   --alert-error-border: var(--status-error-border);
-  --surface-canvas: var(--surface-primary-alt);
+  --surface-canvas: 254 239 214;
   --surface-user-message: var(--surface-tertiary);
   --surface-card: var(--surface-secondary);
   --surface-card-hover: var(--surface-tertiary);

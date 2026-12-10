@@ -154,6 +154,9 @@
           });
         }
         let backgroundColor = dark ? (contrast ? '#000000' : '#0d0d0d') : '#ffffff';
+        if (!dark && !contrast) {
+          backgroundColor = 'rgb(var(--surface-canvas))';
+        }
         const root = document.documentElement;
         root.classList.add(dark ? 'dark' : 'light');
 

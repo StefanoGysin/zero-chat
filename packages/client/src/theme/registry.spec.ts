@@ -1220,11 +1220,14 @@ describe('theme registry', () => {
       modes,
     });
 
-    it('resolves every layer to the surface it followed before it had a name', () => {
+    it('usa o creme no fundo claro e conserva as cores das demais superfícies', () => {
       for (const mode of ['light', 'dark'] as const) {
         const { colors } = resolveTheme(layerTheme({}), mode);
         layerRoleSources.forEach(([role, light, dark]) => {
-          expect([role, colors[role]]).toEqual([role, colors[mode === 'dark' ? dark : light]]);
+          const source = colors[mode === 'dark' ? dark : light];
+          const expected =
+            mode === 'light' && role === 'rgb-surface-canvas' ? '254 239 214' : source;
+          expect([role, colors[role]]).toEqual([role, expected]);
         });
       }
     });
