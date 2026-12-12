@@ -5,8 +5,7 @@ import { useGetStartupConfig } from '~/data-provider';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 
-/** Served with the app; shown when no logo is configured or the configured one fails to load. */
-export const DEFAULT_LOGO = 'assets/logo.svg';
+export const DEFAULT_LOGO = 'assets/icon-192x192.png';
 
 type LogoProps = {
   className?: string;
@@ -16,11 +15,7 @@ type LogoProps = {
   wordmark?: boolean;
 };
 
-/**
- * The LibreChat logo, as the deployment configured it (`interface.logo`, or `APP_LOGO_URL` and
- * `APP_LOGO_DARK_URL`). Every place the logo sits renders this, so a new one honors the setting
- * without reading the config itself.
- */
+/** A imagem configurada para o tema tem prioridade sobre a marca do Zero Chat. */
 export default function Logo({ className, alt, wordmark = false }: LogoProps) {
   const localize = useLocalize();
   const { data: config } = useGetStartupConfig();
@@ -32,8 +27,7 @@ export default function Logo({ className, alt, wordmark = false }: LogoProps) {
   const dark = useAuthImage(logo?.darkUrl);
   const title = config?.appTitle?.trim() || DEFAULT_APP_TITLE;
   const signature = wordmark && title === DEFAULT_APP_TITLE;
-  const icon = wordmark ? 'assets/icon-192x192.png' : DEFAULT_LOGO;
-  const bundled = useAuthImage(signature ? 'assets/zero-chat-claro.webp' : icon);
+  const bundled = useAuthImage(signature ? 'assets/zero-chat-claro.webp' : DEFAULT_LOGO);
   const bundledDark = useAuthImage(signature ? 'assets/zero-chat-escuro.webp' : null);
   const label = alt ?? localize('com_ui_logo', { 0: title });
   const [baseId, base] = light.showImage
