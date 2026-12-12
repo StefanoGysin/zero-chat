@@ -18,5 +18,5 @@ test('@scenario:marketplace-tab-title uses the deployment title on direct Market
 
   appTitle = '';
   await page.goto('/agents/all');
-  await expect(page).toHaveTitle('Agent Marketplace | LibreChat');
+  await expect(page).toHaveTitle('Agent Marketplace | Zero Chat');
 });

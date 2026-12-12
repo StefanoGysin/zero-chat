@@ -225,7 +225,10 @@ test.describe('auth screens are vertically centered', () => {
       await open(page, screen);
 
       const box = await measure(page);
-      const logo = await page.locator('img[src="assets/logo.svg"]').boundingBox();
+      const logo = await page
+        .getByRole('img', { name: 'Zero Chat Logo', exact: true })
+        .boundingBox();
+      expect(logo).not.toBeNull();
       expect(box.scrollHeight, `${screen.name} should overflow a 480px viewport`).toBeGreaterThan(
         box.viewport,
       );

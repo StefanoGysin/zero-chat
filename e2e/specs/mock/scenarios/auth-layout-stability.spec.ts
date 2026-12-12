@@ -98,7 +98,7 @@ test.describe('auth layout, validation, and floating-label stability', () => {
     );
     await page.goto('/login/2fa/setup', { waitUntil: 'domcontentloaded' });
     const generateBtn = page.getByRole('button', { name: /generate qr code/i });
-    const logoImg = page.locator('img[src="assets/logo.svg"]');
+    const logoImg = page.getByRole('img', { name: 'Zero Chat Logo', exact: true });
     const setupHeading = page.getByRole('heading', { level: 1 });
     const setupPhase = page.getByTestId('two-factor-setup-phase');
     await expect(generateBtn).toBeVisible({ timeout: 15000 });
@@ -207,7 +207,9 @@ test.describe('auth layout, validation, and floating-label stability', () => {
     await emailInput.fill('synthetic-user@example.com');
     await passwordInput.fill('SyntheticPass123!');
     const h1Box0 = await page.getByRole('heading', { level: 1 }).boundingBox();
-    const logoBox0 = await page.locator('img[src="assets/logo.svg"]').boundingBox();
+    const logoBox0 = await page
+      .getByRole('img', { name: 'Zero Chat Logo', exact: true })
+      .boundingBox();
     await loginButton.click();
 
     await expect(page.getByRole('alert').filter({ hasText: /unable to login/i })).toBeVisible({
@@ -215,7 +217,9 @@ test.describe('auth layout, validation, and floating-label stability', () => {
     });
     await expect(page.locator('.animate-logo-blink')).toHaveCount(0);
     const h1After401 = await page.getByRole('heading', { level: 1 }).boundingBox();
-    const logoAfter401 = await page.locator('img[src="assets/logo.svg"]').boundingBox();
+    const logoAfter401 = await page
+      .getByRole('img', { name: 'Zero Chat Logo', exact: true })
+      .boundingBox();
     const emailBoxAfter401 = await emailInput.boundingBox();
     const passwordBoxAfter401 = await passwordInput.boundingBox();
     const loginBtnAfter401 = await loginButton.boundingBox();
@@ -341,7 +345,7 @@ test.describe('auth layout, validation, and floating-label stability', () => {
       (route) => route.fulfill({ status: 200, json: null }),
     );
     await page.route(
-      (url) => url.pathname === '/assets/logo.svg',
+      (url) => url.pathname === '/assets/icon-192x192.png',
       async (route) => {
         if (failStaticLogo) {
           await route.fulfill({
@@ -406,7 +410,7 @@ test.describe('auth layout, validation, and floating-label stability', () => {
     await expect(heading).toBeVisible({ timeout: 15000 });
     const healthyH1Box = await heading.boundingBox();
     const healthyLogoSlotHeight = await page
-      .locator('img[src="assets/logo.svg"]')
+      .locator('img[src="assets/icon-192x192.png"]')
       .evaluate((el) => el.parentElement?.getBoundingClientRect().height ?? 0);
 
     // 2. Broken static logo (404): falls back to branded accessible wordmark with identical geometry and 0px overflow
@@ -414,7 +418,7 @@ test.describe('auth layout, validation, and floating-label stability', () => {
     await page.goto('/login');
     const brandFallback = page.getByRole('img', { name: /Northwind Auth Logo/i });
     await expect(brandFallback).toBeVisible({ timeout: 15000 });
-    await expect(page.locator('img[src="assets/logo.svg"]')).toHaveCount(0);
+    await expect(page.locator('img[src="assets/icon-192x192.png"]')).toHaveCount(0);
     await expect(brandFallback).toHaveText('Northwind Auth');
 
     const fallbackMetrics = await page.evaluate(() => {
