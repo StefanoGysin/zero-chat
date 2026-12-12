@@ -293,7 +293,9 @@ test.describe('theme roles on prose, Settings, composer and model selector', () 
       await openChat(page, conversationId, 'dark', false);
       const settings = await openSettings(page);
       expect(settings.scrim?.opacity).toBe('1');
-      expect(await toRgba(page, settings.scrim?.background ?? '')).toBe('rgba(9, 7, 6, 0.8)');
+      // A conversão do canvas arredonda os canais com alfa nas duas amostras.
+      const expected = await toRgba(page, 'rgba(9, 7, 6, 0.8)');
+      expect(await toRgba(page, settings.scrim?.background ?? '')).toBe(expected);
       await closeSettings(page);
     } finally {
       await deleteConversations([conversationId]);

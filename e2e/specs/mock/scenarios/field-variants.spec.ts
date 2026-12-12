@@ -133,9 +133,14 @@ for (const theme of THEMES) {
       expect(bordered['border-top-width']).not.toBe('0px');
 
       if (theme === 'default') {
-        expect(await styleOf(page, '#flush', FIELD_PROPS, true)).toEqual(
-          await styleOf(page, '#legacy', FIELD_PROPS, true),
+        const legacy = await styleOf(page, '#legacy', FIELD_PROPS, true);
+        expect(legacy['background-color']).toBe(
+          await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color'),
         );
+        expect(await styleOf(page, '#flush', FIELD_PROPS, true)).toEqual({
+          ...legacy,
+          'background-color': 'rgba(0, 0, 0, 0)',
+        });
       }
     });
 
@@ -337,10 +342,6 @@ for (const theme of THEMES) {
         const style = getComputedStyle(document.querySelector('label[for="secret"]')!);
         return { color: style.backgroundColor, image: style.backgroundImage };
       });
-      if (theme !== 'clickhouse') {
-        expect(chip.color).toBe(await probeStyle(page, 'bg-surface-primary', 'background-color'));
-        return;
-      }
       /* A filled field's chip is clear above the field's top edge and the field fill below it. */
       const fill = await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color');
       expect(chip.color).toBe('rgba(0, 0, 0, 0)');
@@ -465,9 +466,11 @@ for (const theme of THEMES) {
       );
 
       const transparent = 'rgba(0, 0, 0, 0)';
+      const field = await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color');
+      expect(field).not.toBe(transparent);
       const fills: Record<Fill, string> = {
-        field: await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color'),
-        secondary: await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color'),
+        field,
+        secondary: field,
         transparent,
         embedded: await probeStyle(page, 'bg-surface-tertiary-alt', 'background-color'),
       };
