@@ -214,12 +214,12 @@ describe('theme registry', () => {
     expect(resolved.colors['rgb-text-muted']).toBe('90 91 92');
   });
 
-  it('keeps prose links on the link role in light and on primary text in dark', () => {
+  it('usa a cor dos links no texto corrido dos dois temas', () => {
     expect(resolveTheme(libreChatTheme, 'light').colors['rgb-link-prose']).toBe(
       defaultTheme['rgb-link'],
     );
     expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-link-prose']).toBe(
-      darkTheme['rgb-text-primary'],
+      darkTheme['rgb-link'],
     );
   });
 

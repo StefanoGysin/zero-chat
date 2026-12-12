@@ -129,7 +129,7 @@ describe('applyTheme', () => {
     expect(document.documentElement.style.getPropertyValue('--status-error')).toBe(
       defaultTheme['rgb-status-error'],
     );
-    expect(document.documentElement.style.getPropertyValue('--surface-overlay')).toBe('89 89 89');
+    expect(document.documentElement.style.getPropertyValue('--surface-overlay')).toBe('54 39 25');
   });
 
   it('applies a resolved appearance atomically', () => {
