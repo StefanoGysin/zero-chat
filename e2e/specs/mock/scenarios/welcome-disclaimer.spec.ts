@@ -5,7 +5,7 @@ import { getE2EUser } from '../../../setup/user';
 import { deleteConversations, deleteMessagesByConversation, seedConversations } from '../db';
 
 /** O rodapé padrão só aparece na abertura em telas a partir de sm. A marca a 12 px exige contraste AA. */
-const BRAND = 'span:text-is("Zero Chat")';
+const BRAND = 'div.text-text-muted.text-xs > span:text-is("Zero Chat")';
 const AA_CONTRAST = 4.5;
 
 const skipBelowSm = (page: Page) => {

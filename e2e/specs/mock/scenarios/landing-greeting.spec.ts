@@ -15,7 +15,7 @@ import { expect, test } from '../fixtures';
  */
 
 const DESCRIPTION = 'Landing heading acceptance fixture.';
-const BRAND = 'span:text-is("Zero Chat")';
+const BRAND = 'div.text-text-muted.text-xs > span:text-is("Zero Chat")';
 /** The round mark beside the heading, and the badge anchored to it when the birthday icon is on. */
 const HEADING_ICON = '.avatar-stroke';
 const BIRTHDAY_BADGE = "It's my 1st birthday!";

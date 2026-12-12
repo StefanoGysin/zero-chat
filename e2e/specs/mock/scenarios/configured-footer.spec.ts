@@ -38,7 +38,9 @@ test.describe('configured footer', () => {
 
       await page.goto('/c/new', { timeout: 10000 });
       await expect(page.getByText(CUSTOM_FOOTER)).toBeVisible();
-      await expect(page.locator('span:text-is("Zero Chat")')).toHaveCount(0);
+      await expect(
+        page.locator('div.text-text-muted.text-xs > span:text-is("Zero Chat")'),
+      ).toHaveCount(0);
       await expect(page.locator('a[href="https://librechat.ai"]')).toHaveCount(0);
 
       await page.goto(`/c/${conversationId}`, { timeout: 10000 });
