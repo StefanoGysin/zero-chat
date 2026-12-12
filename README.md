@@ -32,6 +32,8 @@ docker compose up -d --build
 
 O Compose atualiza as imagens auxiliares e recompila o chat do seu checkout. Reabra **Zero Chat** pelo mesmo atalho. Mantenha a pasta, o arquivo `.env` e os volumes para conservar seus dados.
 
+Para personalizar a logo do login, defina `interface.logo.url` no `librechat.yaml` montado no serviço `api`. Use `interface.logo.darkUrl` se tiver outra imagem para o tema escuro. Se a sua instalação substituía diretamente o arquivo `assets/logo.svg`, mantenha o arquivo personalizado e defina `interface.logo.url` como `/assets/logo.svg` para continuar usando essa imagem no login. Sem a URL configurada, o login usa a marca do Zero Chat.
+
 ## Projeto original e créditos
 
 <p align="center">
