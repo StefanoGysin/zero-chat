@@ -29,7 +29,7 @@ const iconButtonVariants: (props?: IconButtonVariantProps & ClassProp) => string
       variant: {
         default: 'bg-surface-secondary hover:bg-surface-hover hover:active:bg-surface-pressed',
         primary:
-          'bg-surface-inverted text-text-inverted hover:bg-surface-inverted-hover hover:active:bg-surface-inverted-pressed',
+          'bg-surface-inverted dark:inset-ring dark:inset-ring-border-control text-text-inverted hover:bg-surface-inverted-hover hover:active:bg-surface-inverted-pressed',
         secondary:
           'border border-border-chrome bg-surface-secondary hover:bg-surface-hover hover:active:bg-surface-pressed',
         ghost: 'bg-transparent hover:bg-surface-hover hover:active:bg-surface-pressed',

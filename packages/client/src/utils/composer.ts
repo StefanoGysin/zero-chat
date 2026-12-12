@@ -47,7 +47,7 @@ export const composerSubmitClasses = (): string =>
   cn(
     'flex items-center justify-center',
     'size-theme-control touch:size-theme-control-touch',
-    'rounded-theme-composer-action bg-surface-inverted p-theme-compact text-text-inverted',
+    'rounded-theme-composer-action bg-surface-inverted dark:inset-ring dark:inset-ring-border-control p-theme-compact text-text-inverted',
     'outline-offset-4 transition-[color,background-color,border-color,opacity] duration-theme-normal motion-reduce:transition-none',
     'disabled:cursor-not-allowed disabled:text-text-secondary disabled:opacity-10',
     disabledFillClasses,

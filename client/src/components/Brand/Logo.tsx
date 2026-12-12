@@ -40,7 +40,14 @@ export default function Logo({ className, alt, wordmark = false }: LogoProps) {
       key={id}
       src={state.src ?? undefined}
       alt={label}
-      className={cn('object-contain', className, mode)}
+      className={cn(
+        'object-contain',
+        // O papel deve chegar ao branco na multiplicação e o carvão ao preto na trama.
+        signature && id === 'bundled' && 'mix-blend-multiply brightness-125',
+        id === 'signature-dark' && 'mix-blend-screen contrast-125',
+        className,
+        mode,
+      )}
       onError={state.onError}
     />
   );

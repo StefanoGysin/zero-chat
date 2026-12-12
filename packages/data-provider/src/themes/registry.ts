@@ -380,7 +380,7 @@ export const defaultAppearance: IThemeAppearance = Object.freeze({
   authActionRadius: '0.5rem',
   fieldPaddingY: '0.5rem',
   fieldFocusStyle: 'ring',
-  fieldFillStyle: 'transparent',
+  fieldFillStyle: 'fill',
   focusRingWidth: '2px',
   focusRingOffset: '2px',
   labelSize: '0.875rem',

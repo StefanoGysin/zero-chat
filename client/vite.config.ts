@@ -167,8 +167,8 @@ export default defineConfig(({ command }) => ({
         name: 'Zero Chat',
         short_name: 'Zero Chat',
         display: 'standalone',
-        background_color: '#000000',
-        theme_color: '#009688',
+        background_color: '#211d19',
+        theme_color: '#18120f',
         icons: [
           {
             src: 'assets/favicon-32x32.png',
