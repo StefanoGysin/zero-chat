@@ -15,7 +15,7 @@ import { expect, test } from '../fixtures';
  */
 
 const DESCRIPTION = 'Landing heading acceptance fixture.';
-const DISCLAIMER = 'Every AI for Everyone.';
+const BRAND = 'span:text-is("Zero Chat")';
 /** The round mark beside the heading, and the badge anchored to it when the birthday icon is on. */
 const HEADING_ICON = '.avatar-stroke';
 const BIRTHDAY_BADGE = "It's my 1st birthday!";
@@ -94,7 +94,7 @@ test.describe('welcome screen heading and footer', () => {
       const main = await openAgentLanding(page, agentId);
 
       await expect(main.getByText(name, { exact: true }).last()).toBeVisible();
-      await expect(page.getByText(DISCLAIMER)).toBeVisible();
+      await expect(page.locator(BRAND)).toBeVisible();
       await expect.poll(() => composerClearance(page)).toBeGreaterThan(16);
     } finally {
       await cleanupAgent(page, agentId);
@@ -113,12 +113,12 @@ test.describe('welcome screen heading and footer', () => {
       await serveInterface(page, { landingFooter: 'composer' });
       await openAgentLanding(page, agentId);
 
-      const disclaimer = page.getByText(DISCLAIMER);
-      await expect(disclaimer).toBeVisible();
+      const footer = page.locator(BRAND);
+      await expect(footer).toBeVisible();
       await expect.poll(() => composerClearance(page)).toBe(16);
       const composerBox = await page.locator('form:has(#prompt-textarea)').boundingBox();
-      const disclaimerBox = await disclaimer.boundingBox();
-      expect(disclaimerBox!.y - (composerBox!.y + composerBox!.height)).toBeLessThanOrEqual(24);
+      const footerBox = await footer.boundingBox();
+      expect(footerBox!.y - (composerBox!.y + composerBox!.height)).toBeLessThanOrEqual(24);
     } finally {
       await cleanupAgent(page, agentId);
     }
@@ -142,7 +142,7 @@ test.describe('welcome screen heading and footer', () => {
       const main = await openAgentLanding(page, agentId);
 
       await expect(main.getByText(welcome)).toBeVisible();
-      await expect(page.getByText(DISCLAIMER)).toHaveCount(0);
+      await expect(page.locator(BRAND)).toHaveCount(0);
       /** No footer beneath it, so the composer keeps only its shadow clearance. */
       await expect.poll(() => composerClearance(page)).toBe(16);
       /** The header selector follows the conversation on a short delay, so it names the agent a
