@@ -241,7 +241,7 @@ test.describe('the published theme contract', () => {
     /** Guard against a vacuous match: the probe has to render something in both. */
     expect(app.light['rounded-sm']['border-top-left-radius']).toBe('4px');
     expect(app.light['text-sm']['font-size']).toBe('14px');
-    expect(app.light['bg-surface-primary']['background-color']).toBe('rgb(255, 255, 255)');
+    expect(app.light['bg-surface-primary']['background-color']).toBe('rgb(255, 248, 233)');
     expect(app.dark[':root']['--surface-primary']).not.toBe(
       app.light[':root']['--surface-primary'],
     );

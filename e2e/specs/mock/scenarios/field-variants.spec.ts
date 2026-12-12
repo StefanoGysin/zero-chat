@@ -466,14 +466,8 @@ for (const theme of THEMES) {
 
       const transparent = 'rgba(0, 0, 0, 0)';
       const fills: Record<Fill, string> = {
-        field:
-          theme === 'clickhouse'
-            ? await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color')
-            : transparent,
-        secondary:
-          theme === 'clickhouse'
-            ? await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color')
-            : await probeStyle(page, 'bg-surface-secondary', 'background-color'),
+        field: await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color'),
+        secondary: await probeStyle(page, 'theme-field-fill:bg-field-fill', 'background-color'),
         transparent,
         embedded: await probeStyle(page, 'bg-surface-tertiary-alt', 'background-color'),
       };

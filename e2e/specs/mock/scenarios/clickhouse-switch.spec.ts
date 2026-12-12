@@ -107,8 +107,8 @@ test.describe('theme switch', () => {
   }) => {
     await installThemeBridge(page);
     for (const [mode, surface] of [
-      ['light', 'rgb(255, 255, 255)'],
-      ['dark', 'rgb(13, 13, 13)'],
+      ['light', 'rgb(255, 245, 226)'],
+      ['dark', 'rgb(255, 245, 226)'],
     ] as Array<[Mode, string]>) {
       const control = await settingsSwitch(page, 'default', mode);
 

@@ -2,20 +2,15 @@ import type { Page } from '@playwright/test';
 import { NEW_CHAT_PATH } from '../helpers';
 import { expect, test } from '../fixtures';
 
-/**
- * The default user avatar's glyph is a graphical object under WCAG 1.4.11 (Non-text Contrast), so
- * it owes 3:1 against the `avatar-fill` behind it. Light mode keeps its #212121 ink; dark mode
- * inks it white, since the #ececec primary text held only 2.6:1 on the #7989ff fill.
- */
-
+/** Confere o contraste do glifo quando o avatar do usuário falha. */
 type Mode = 'light' | 'dark';
 
 const THEME_PARAM = 'e2eThemeMode';
 const MISSING_AVATAR = 'https://avatar.e2e.invalid/missing.png';
 const WCAG_NON_TEXT_MIN = 3;
 const EXPECTED: Record<Mode, { fill: string; glyph: string }> = {
-  light: { fill: 'rgb(121, 137, 255)', glyph: 'rgb(33, 33, 33)' },
-  dark: { fill: 'rgb(121, 137, 255)', glyph: 'rgb(255, 255, 255)' },
+  light: { fill: 'rgb(149, 40, 29)', glyph: 'rgb(255, 245, 226)' },
+  dark: { fill: 'rgb(155, 48, 34)', glyph: 'rgb(255, 245, 226)' },
 };
 
 test.use({ viewport: { width: 1280, height: 800 } });

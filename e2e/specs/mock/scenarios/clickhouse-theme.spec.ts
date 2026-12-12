@@ -268,16 +268,16 @@ test.describe('clickhouse reference theme', () => {
     await failUserAvatar(page);
 
     try {
-      for (const [mode, placeholder, ink] of [
-        ['light', defaultTheme['rgb-surface-secondary'], 'rgb(33, 33, 33)'],
-        ['dark', darkTheme['rgb-surface-tertiary'], 'rgb(255, 255, 255)'],
+      for (const [mode, placeholder, fill] of [
+        ['light', defaultTheme['rgb-surface-secondary'], 'rgb(149, 40, 29)'],
+        ['dark', darkTheme['rgb-surface-tertiary'], 'rgb(155, 48, 34)'],
       ] as const) {
         await page.goto(`/c/${conversationId}?${THEME_PARAM}=${mode}`);
         await expect(page.getByText(REPLY_TEXT, { exact: true }).first()).toBeVisible({
           timeout: 20000,
         });
 
-        expect(await navAvatarPaint(page)).toEqual({ fill: 'rgb(121, 137, 255)', ink });
+        expect(await navAvatarPaint(page)).toEqual({ fill, ink: 'rgb(255, 245, 226)' });
         expect(await themeValue(page, '--avatar-placeholder')).toBe(placeholder);
       }
     } finally {

@@ -309,8 +309,8 @@ describe('AuthLayout stability', () => {
       'assets/zero-chat-claro.webp',
       'assets/zero-chat-escuro.webp',
     ]);
-    expect(images[0]).toHaveClass('dark:hidden');
-    expect(images[1]).toHaveClass('hidden', 'dark:block');
+    expect(images[0]).toHaveClass('dark:hidden', 'brightness-125', 'mix-blend-multiply');
+    expect(images[1]).toHaveClass('hidden', 'dark:block', 'contrast-125', 'mix-blend-screen');
     expect(screen.queryByText('Zero Chat')).toBeNull();
     fireEvent.error(images[0]);
     fireEvent.error(images[1]);
@@ -340,6 +340,8 @@ describe('AuthLayout stability', () => {
     });
 
     const [light, dark] = Array.from(container.querySelectorAll('img'));
+    expect(light).not.toHaveClass('mix-blend-multiply');
+    expect(dark).not.toHaveClass('mix-blend-screen');
     expect(light).toHaveAttribute('src', '/brand/light.svg');
     expect(light).toHaveClass('dark:hidden');
     expect(dark).toHaveAttribute('src', '/brand/dark.svg');

@@ -66,7 +66,7 @@ async function tilePaint(page: Page, mode: Mode, theme: string) {
 }
 
 test.describe('file-type tile roles', () => {
-  test('a text file keeps its pink tile and white glyph without a theme @scenario:file-tile-keeps-its-colours', async ({
+  test('um arquivo de texto usa telha e creme no tema padrão @scenario:file-tile-keeps-its-colours', async ({
     page,
   }) => {
     test.setTimeout(90000);
@@ -74,8 +74,8 @@ test.describe('file-type tile roles', () => {
 
     for (const mode of MODES) {
       expect(await tilePaint(page, mode, 'default')).toEqual({
-        fill: 'rgb(255, 85, 136)',
-        ink: 'rgb(255, 255, 255)',
+        fill: 'rgb(144, 41, 29)',
+        ink: 'rgb(255, 248, 233)',
       });
     }
   });

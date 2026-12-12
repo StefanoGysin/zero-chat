@@ -65,53 +65,6 @@ describe('shared component color guardrail', () => {
   });
 });
 
-describe('dark dialog surface', () => {
-  it('matches the legacy rendered background in CSS and the runtime theme', () => {
-    const stockStyles = readFileSync(join(__dirname, 'defaults.css'), 'utf8');
-
-    expect(stockStyles).toMatch(/--gray-875:\s*18 18 18;/);
-    expect(stockStyles).toMatch(/--surface-dialog:\s*var\(--gray-875\);/);
-    expect(darkTheme['rgb-surface-dialog']).toBe('18 18 18');
-  });
-});
-
-describe('dark hover surface', () => {
-  it('uses the gray-650 midpoint in both CSS and the runtime theme', () => {
-    const stockStyles = readFileSync(join(__dirname, 'defaults.css'), 'utf8');
-
-    expect(stockStyles).toMatch(/--gray-650:\s*57 57 57;/);
-    expect(stockStyles).toMatch(/--surface-hover:\s*var\(--gray-650\);/);
-    expect(darkTheme['rgb-surface-hover']).toBe('57 57 57');
-  });
-});
-
-describe('composer hover surface', () => {
-  it('keeps light hover unchanged and uses the lighter dark hover surface', () => {
-    const stockStyles = readFileSync(join(__dirname, 'defaults.css'), 'utf8');
-
-    expect(stockStyles).toMatch(/--surface-composer-hover:\s*var\(--gray-200\);/);
-    expect(stockStyles).toMatch(/--surface-composer-hover:\s*var\(--gray-600\);/);
-    expect(defaultTheme['rgb-surface-composer-hover']).toBe('227 227 227');
-    expect(darkTheme['rgb-surface-composer-hover']).toBe('66 66 66');
-  });
-});
-
-describe('dark destructive text', () => {
-  it('uses red-400 without changing the status error token', () => {
-    const stockStyles = readFileSync(join(__dirname, 'defaults.css'), 'utf8');
-
-    expect(stockStyles).toMatch(/--text-destructive:\s*var\(--red-400\);/);
-    expect(darkTheme['rgb-text-destructive']).toBe('248 113 113');
-    expect(darkTheme['rgb-status-error']).toBe('252 165 165');
-  });
-});
-
-describe('light brand text', () => {
-  it('uses the contrasting purple foreground in the default theme', () => {
-    expect(defaultTheme['rgb-brand-purple']).toBe('126 34 206');
-  });
-});
-
 describe('shared field and dropdown interaction styles', () => {
   it('keeps pointer focus stable and keyboard focus visible on text fields', () => {
     /** The focus treatment lives in the shared field module, so guard it there and
@@ -684,6 +637,19 @@ describe('syntax highlighting palette', () => {
     ['comment', 'meta', 'builtin', 'keyword', 'string', 'attr', 'title'] as const
   ).map((role) => `rgb-syntax-${role}` as keyof IThemeRGB);
 
+  it.each([defaultTheme, darkTheme])(
+    'mantém a sintaxe legível nos dois fundos de código',
+    (theme) => {
+      expect(
+        belowAA(
+          theme,
+          [...syntaxTokens, 'rgb-syntax-text'],
+          ['rgb-surface-code', 'rgb-surface-code-body'],
+        ),
+      ).toEqual([]);
+    },
+  );
+
   it('is declared in both bundled themes', () => {
     syntaxTokens.forEach((token) => {
       expect(() => toRgb(defaultTheme, token)).not.toThrow();
@@ -717,11 +683,6 @@ describe('syntax highlighting palette', () => {
   });
 });
 
-/** `border-control` is the only edge a form control has (`Field`, `Select`,
- *  `InputOTP`, the dropdown and combobox triggers). The stock light and dark
- *  palettes keep it at their quiet `border-light` value by design; the high
- *  contrast and ClickHouse palette holds it to the WCAG 1.4.11 3:1 floor. ClickHouse takes Click UI's
- *  `field.color.stroke.default` instead, which sits below it by owner decision. */
 const controlCanvases: Array<keyof IThemeRGB> = [...canvasSurfaces, 'rgb-surface-tertiary'];
 
 describe.each([
@@ -764,18 +725,93 @@ describe.each([
   );
 });
 
-describe('focus role defaults', () => {
-  /** The default theme's outline was literal black and white and its primitives
-   *  drew their ring in the primary ink; the roles reproduce both. */
-  it('reproduces the outline and ring the default theme drew before the roles', () => {
-    expect([defaultTheme['rgb-focus-outline'], darkTheme['rgb-focus-outline']]).toEqual([
-      '0 0 0',
-      '255 255 255',
-    ]);
-    expect([defaultTheme['rgb-focus-control'], darkTheme['rgb-focus-control']]).toEqual([
-      defaultTheme['rgb-text-primary'],
-      darkTheme['rgb-text-primary'],
-    ]);
+describe.each([
+  [
+    'claro',
+    defaultTheme,
+    '254 239 214',
+    '239 220 189',
+    '244 227 200',
+    '255 248 233',
+    '255 250 239',
+    '145 34 25',
+    '174 48 35',
+  ],
+  [
+    'escuro',
+    darkTheme,
+    '33 29 25',
+    '20 17 15',
+    '27 23 20',
+    '48 41 35',
+    '54 46 39',
+    '255 161 146',
+    '255 131 112',
+  ],
+] as const)('paleta do tema %s', (_, theme, canvas, sidebar, page, field, dialog, link, focus) => {
+  it('separa as camadas e reserva a tinta para as ações', () => {
+    expect(theme).toMatchObject({
+      'rgb-surface-canvas': canvas,
+      'rgb-surface-sidebar': sidebar,
+      'rgb-page-canvas': page,
+      'rgb-field-fill': field,
+      'rgb-surface-hover': theme === darkTheme ? '64 53 45' : '239 219 187',
+      'rgb-surface-composer-hover': theme === darkTheme ? '80 66 56' : '231 205 167',
+      'rgb-text-destructive': theme === darkTheme ? '255 163 151' : '140 32 26',
+      'rgb-status-error': theme === darkTheme ? '255 163 151' : '140 32 26',
+      'rgb-brand-purple': link,
+      'rgb-surface-composer': field,
+      'rgb-surface-dialog': dialog,
+      'rgb-surface-menu': dialog,
+      'rgb-surface-inverted': '24 18 15',
+      'rgb-button-primary': '24 18 15',
+      'rgb-surface-submit': '24 18 15',
+      'rgb-link': link,
+      'rgb-accent-primary': link,
+      'rgb-focus-outline': focus,
+      'rgb-focus-control': focus,
+    });
+  });
+
+  it('mantém contraste AA nas camadas, na seleção e nos controles', () => {
+    const hosts: Array<keyof IThemeRGB> = [
+      ...canvasSurfaces,
+      'rgb-surface-canvas',
+      'rgb-surface-menu',
+      'rgb-surface-card',
+      'rgb-surface-composer',
+      'rgb-field-fill',
+      'rgb-surface-nav-hover',
+      'rgb-surface-nav-selected',
+      'rgb-surface-hover',
+      'rgb-surface-composer-hover',
+    ];
+    expect(
+      belowAA(
+        theme,
+        [
+          ...neutralTextTokens,
+          'rgb-text-muted',
+          'rgb-link',
+          'rgb-link-hover',
+          'rgb-accent-primary',
+          'rgb-text-destructive',
+          'rgb-brand-purple',
+        ],
+        hosts,
+      ),
+    ).toEqual([]);
+    expect(
+      belowAA(
+        theme,
+        ['rgb-text-inverted'],
+        ['rgb-button-primary', 'rgb-button-primary-hover', 'rgb-surface-inverted'],
+      ),
+    ).toEqual([]);
+    expect(
+      belowAA(theme, ['rgb-text-on-status'], ['rgb-surface-submit', 'rgb-surface-submit-hover']),
+    ).toEqual([]);
+    expect(belowAA(theme, ['rgb-avatar-text'], ['rgb-avatar-fill'])).toEqual([]);
   });
 });
 
