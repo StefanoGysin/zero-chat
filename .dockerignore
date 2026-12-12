@@ -18,3 +18,37 @@ docs
 
 # Ignore all hidden files
 .*
+
+# Configuração da instalação e credenciais fornecidas em execução.
+api/data
+**/auth.json
+**/docker-compose.override.y*ml
+**/compose.override.y*ml
+**/.env*
+**/.npmrc
+**/.netrc
+**/.docker/config.json
+**/.git-credentials
+**/.ssh
+**/.aws
+**/.config/gcloud
+**/my.secrets
+**/owner.yml
+**/cache.json
+**/secrets
+**/credentials.json
+**/application_default_credentials.json
+**/service-account*.json
+**/*serviceaccount*.json
+**/storageState.json
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.cert
+litellm
+skill
+!skill/README.md
+e2e/.generated
+e2e/**/.test-results
+playwright/.auth
