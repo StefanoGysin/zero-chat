@@ -18,6 +18,7 @@ const bootstrap = (() => {
 })();
 
 const canvasFor = (stored: string | null, matching: string[]): string | undefined => {
+  document.documentElement.classList.remove('dark', 'light');
   window.localStorage.clear();
   if (stored !== null) {
     window.localStorage.setItem('color-theme', stored);
@@ -39,6 +40,22 @@ const CUSTOM_CONTRAST = '(prefers-contrast: custom)';
 const FORCED_COLORS = '(forced-colors: active)';
 
 describe('loading canvas', () => {
+  it.each([
+    ['dark', [], 'dark'],
+    ['light', [DARK_SCHEME], 'light'],
+    ['system', [DARK_SCHEME], 'dark'],
+    ['system', [], 'light'],
+    [null, [DARK_SCHEME], 'dark'],
+  ] as const)(
+    'aplica a classe do tema antes da primeira pintura (%s, %j)',
+    (stored, media, mode) => {
+      canvasFor(stored, [...media]);
+      const classes = document.documentElement.classList;
+      expect(classes.contains('dark')).toBe(mode === 'dark');
+      expect(classes.contains('light')).toBe(mode === 'light');
+    },
+  );
+
   it.each([
     ['high-contrast-dark', [], '#000000'],
     ['high-contrast-light', [], '#ffffff'],

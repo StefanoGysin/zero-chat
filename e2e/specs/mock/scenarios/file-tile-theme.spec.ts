@@ -4,9 +4,8 @@ import { clickHouseTheme } from '../../../../packages/client/src/theme/themes/cl
 import { NEW_CHAT_PATH, uniqueName, uploadViaUnifiedButton } from '../helpers';
 
 /**
- * A file chip's tile reads its kind's `file-*` role and its glyph `file-ink`. Without a theme a
- * text document keeps the pink tile and white glyph it always had; the ClickHouse definition
- * draws the tile from Click UI's palette.
+ * O fundo do arquivo usa a cor do tipo (file-*) e o ícone usa file-ink.
+ * O teste confere os dois papéis no tema padrão e no ClickHouse.
  */
 
 type Mode = 'light' | 'dark';

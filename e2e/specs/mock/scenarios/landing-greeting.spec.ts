@@ -118,7 +118,9 @@ test.describe('welcome screen heading and footer', () => {
       await expect.poll(() => composerClearance(page)).toBe(16);
       const composerBox = await page.locator('form:has(#prompt-textarea)').boundingBox();
       const footerBox = await footer.boundingBox();
-      expect(footerBox!.y - (composerBox!.y + composerBox!.height)).toBeLessThanOrEqual(24);
+      const gap = footerBox!.y - (composerBox!.y + composerBox!.height);
+      expect(gap).toBeGreaterThanOrEqual(0);
+      expect(gap).toBeLessThanOrEqual(24);
     } finally {
       await cleanupAgent(page, agentId);
     }
