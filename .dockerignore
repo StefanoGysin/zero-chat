@@ -79,10 +79,15 @@
 !client/public/assets/*.svg
 !client/public/assets/*.webp
 
-# Mesmo nas árvores de código, descarte dependências locais e testes.
-**/node_modules
-**/__tests__
-**/__fixtures__
-**/__mocks__
+# As regras de fonte também alcançam filhos de diretórios excluídos.
+**/node_modules/**
+**/__tests__/**
+**/__fixtures__/**
+**/__mocks__/**
+**/__test-utils__/**
+**/test/**
+**/tests/**
+**/specs/**
+config/jest.config.js
 **/*.test.*
 **/*.spec.*
