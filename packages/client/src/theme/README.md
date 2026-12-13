@@ -324,7 +324,7 @@ function MyComponent() {
 - `text-text-warning` - Warning text color
 - `text-text-destructive` - Destructive/error text color
 - `text-text-on-status` - Text color for strong status surfaces
-- `text-link-prose` - Links in rendered Markdown (`link` in light, primary text in dark by default)
+- `text-link-prose` - Os links em Markdown seguem a cor de `link` nas paletas padrão, vermelho fechado no tema claro e coral no escuro. Sem `rgb-link-prose`, prevalece o `rgb-link` personalizado. No escuro, se o tema omitir ambos, o link pode herdar o `rgb-text-primary` personalizado.
 
 ### Surface Colors
 
@@ -367,27 +367,19 @@ Each status family has a foreground, a `-subtle` background, a `-border`, and a
 - `text-status-error` / `bg-status-error-subtle` / `border-status-error-border`
 - `text-status-neutral` / `bg-status-neutral-subtle` / `border-status-neutral-border`
 - `bg-status-success-strong` / `bg-status-info-strong` / `bg-status-warning-strong` / `bg-status-error-strong`
-- `text-status-verified` — fill of the verified mark `VerifiedIcon` paints,
-  carrying a `stroke-text-on-status` check. See `rgb-status-verified` in
-  `types/index.ts` for why it is its own role and what a pre-token theme gets.
+- `text-status-verified` - O selo de verificação usa fundo vermelho e o traço `stroke-text-on-status`. Se o tema personalizar a cor de sucesso forte, o traço ou as superfícies de diálogo, secundária ou terciária, defina `rgb-status-verified` para escolher o fundo do selo. Sem essa definição, nesses casos o selo herda `rgb-status-success-strong`.
 
 ### Other Colors
 
-- `bg-brand-purple` - Brand purple color
-- `bg-avatar-fill` / `text-avatar-text` - The default user avatar drawn when a
-  user has no image, and its glyph. A theme that sets `rgb-text-primary` but not
-  `rgb-avatar-text` inks the glyph in its primary text, as it did before the role.
-  The bundled dark theme inks it white, which clears the 3:1 WCAG 1.4.11 sets for
-  the glyph on the fill where its #ececec primary text does not.
+- `bg-brand-purple` - Acento da marca. Apesar do nome, usa o vermelho dos links em cada tema padrão.
+- `bg-avatar-fill` / `text-avatar-text` - O avatar sem foto usa fundo vermelho e símbolo creme nos dois temas padrão. Se o tema definir `rgb-text-primary` e omitir `rgb-avatar-text`, o símbolo herda a cor personalizada do texto principal.
 - `bg-avatar-placeholder` - Behind an agent or assistant avatar while its image
   loads or where it is transparent. A theme that sets only its surfaces keeps it
   on `surface-secondary` in light and `surface-tertiary` in dark, where it sat
   before the role existed.
 - `bg-presentation` - Presentation background
 - `ring-ring-primary` - Decorative ring color (selection and hover rings)
-- `focus-outline` - The app-wide keyboard focus outline. Defaults to black in
-  light and white in dark; a theme that names only `rgb-ring-primary` draws its
-  outline in that ring.
+- `focus-outline` - O contorno de foco do teclado é vermelho no tema claro e coral no escuro. Se o tema definir `rgb-ring-primary` e omitir `rgb-focus-outline`, o contorno herda a cor do anel.
 - `bg-surface-pressed` / `bg-surface-inverted-pressed` - The fill a neutral or
   inverted control takes while held (`hover:active:`). Defaults to the hover fill,
   which a pointer press has always shown; a theme that names only its hover fills
@@ -426,11 +418,7 @@ Each status family has a foreground, a `-subtle` background, a `-border`, and a
   `size-theme-button` never draw under 24px, so a stored theme naming less still loads.
   `controlHeight` and `fieldHeight` keep their earlier validation. The exported Dialog's close
   button takes the same 24px floor around its `iconSizeMd` glyph.
-- `bg-field-fill` / `text-field-text` - A form field's fill and typed value. The
-  ink follows `text-primary` and the fill follows `surface-primary` when a theme
-  names those and not these. Fields stay clear unless the theme's
-  `fieldFillStyle` appearance role is `fill` (the default is `transparent`),
-  read from the nearest themed root through the `theme-field-fill:` variant.
+- `bg-field-fill` / `text-field-text` - Por padrão, `fieldFillStyle` é `fill`. O campo tem fundo creme claro no tema claro e carvão no escuro. Use `transparent` para deixar a superfície de trás aparecer. A variante `theme-field-fill:` lê essa opção na raiz temática mais próxima. Quando o tema omite as cores do campo, o fundo herda `rgb-surface-primary` e o texto herda `rgb-text-primary` se essas cores estiverem definidas.
 - `bg-checkbox-fill` - An unchecked checkbox's fill. It follows `surface-primary`
   when a theme names that and not this. The box stays clear unless the theme's
   `checkboxFillStyle` appearance role is `fill` (the default is `transparent`),
@@ -528,10 +516,7 @@ Each status family has a foreground, a `-subtle` background, a `-border`, and a
   1px box stays so layout does not shift. `border-border-chrome-heavy` and `border-border-chrome-medium` are
   `border-heavy` and `border-medium` at the chrome share, for the selected and hover
   states of a chrome control.
-- `ring-focus-control` - The keyboard focus ring of the shared primitives
-  (`Checkbox`, `Switch`, `Field`, `IconButton` and their siblings). Defaults to
-  the primary text ink; a theme that names only `rgb-text-primary` rings its
-  controls in that ink.
+- `ring-focus-control` - O foco do teclado em controles como `Checkbox`, `Switch`, `Field` e `IconButton` usa vermelho no tema claro e coral no escuro. Se o tema definir `rgb-text-primary` e omitir `rgb-focus-control`, o anel herda a cor do texto principal.
 
 ## Creating Custom Themes
 

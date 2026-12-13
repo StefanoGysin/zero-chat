@@ -22,7 +22,11 @@ A primeira compilação baixa as dependências e pode levar vários minutos. Abr
 
 ### Reabrir e atualizar
 
-Para iniciar os serviços novamente, abra o PowerShell na pasta do clone e execute `docker compose up -d`. Para atualizar uma instalação que acompanha a `main` do fork, feche a janela do chat e execute na mesma pasta:
+Para iniciar os serviços novamente, abra o PowerShell na pasta do clone e execute `docker compose up -d`.
+
+Para atualizar uma instalação que acompanha a `main` do fork, feche a janela do chat e confira o `.env` na pasta do clone. Se você manteve `APP_TITLE=LibreChat` do exemplo antigo, troque essa linha por `APP_TITLE=Zero Chat` para usar o nome e a assinatura do Zero Chat no login. Se escolheu um nome próprio, mantenha-o. A atualização preserva o valor configurado.
+
+Na mesma pasta, execute os comandos de atualização.
 
 ```powershell
 git pull --ff-only origin main
@@ -33,6 +37,8 @@ docker compose up -d --build
 O Compose atualiza as imagens auxiliares e recompila o chat do seu checkout. Reabra **Zero Chat** pelo mesmo atalho. Mantenha a pasta, o arquivo `.env` e os volumes para conservar seus dados.
 
 Para personalizar a logo do login, defina `interface.logo.url` no `librechat.yaml` montado no serviço `api`. Use `interface.logo.darkUrl` se tiver outra imagem para o tema escuro. Se a sua instalação substituía diretamente o arquivo `assets/logo.svg`, mantenha o arquivo personalizado e defina `interface.logo.url` como `/assets/logo.svg` para continuar usando essa imagem no login. Sem a URL configurada, o login usa a marca do Zero Chat.
+
+Ao personalizar `interface.theme` no `librechat.yaml`, defina juntos o fundo e o texto de cada elemento, tanto no tema claro quanto no escuro. Por exemplo, configure `rgb-button-primary` e `rgb-text-inverted` para o botão principal. Se mudar apenas uma das cores, a outra pode vir da paleta padrão ou de outra cor do tema e deixar o texto ilegível. Confira o contraste também ao passar o mouse e ao pressionar o botão.
 
 ## Projeto original e créditos
 
