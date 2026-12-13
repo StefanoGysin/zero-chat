@@ -1,7 +1,8 @@
 import React, { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Constants, hasConfiguredFooter } from 'librechat-data-provider';
+import { hasConfiguredFooter } from 'librechat-data-provider';
 import type { TStartupConfig } from 'librechat-data-provider';
+import { DEFAULT_APP_TITLE } from '~/utils/documentTitle';
 import { useGetStartupConfig } from '~/data-provider';
 import { policyUrls } from '~/utils/policies';
 import { useLocalize } from '~/hooks';
@@ -9,12 +10,7 @@ import { useLocalize } from '~/hooks';
 type FooterProps = {
   className?: string;
   startupConfig?: FooterStartupConfig | null;
-  /** A started conversation keeps only the footer the deployment wrote. The
-   *  generic model disclaimer belongs to the welcome screen, where it is first
-   *  read, and the policy links belong where they are agreed to: registration
-   *  states the consent with both links, and the welcome screen the
-   *  conversation starts from carries them under the composer. With no custom
-   *  footer configured, this renders nothing at all. */
+  /** Na conversa, só aparece o conteúdo configurado pelo administrador. */
   configuredOnly?: boolean;
 };
 
@@ -58,11 +54,7 @@ export function useConfiguredFooter(): boolean {
 const shellLandingFooter =
   typeof window === 'undefined' ? true : (window.__LIBRECHAT_CONFIG__?.landingFooter ?? true);
 
-/** Whether the welcome screen carries the generic disclaimer and policy links, and
- *  where: `composer` directly under the composer, `true` at the bottom of the page.
- *  Off, it keeps only a configured footer, the same as a conversation. Until
- *  `/api/config` answers, the shell's answer holds, so a cold load lays the
- *  welcome screen out once instead of dropping or moving a footer it painted. */
+/** A configuração inicial determina a posição da marca e das políticas até a resposta do servidor. */
 export function useLandingFooter(): boolean | 'composer' {
   const { data: config, isSuccess } = useGetStartupConfig();
 
@@ -92,14 +84,7 @@ function Footer({ className, startupConfig, configuredOnly = false }: FooterProp
   );
 
   const configuredFooter = typeof config?.customFooter === 'string' ? config.customFooter : null;
-  /** The generic disclaimer is the part a conversation drops; the operator's own footer is not. */
-  const genericFooter = configuredOnly
-    ? ''
-    : '[LibreChat ' +
-      Constants.VERSION +
-      '](https://librechat.ai) - ' +
-      localize('com_ui_latest_footer');
-  const mainContent = configuredFooter ?? genericFooter;
+  const mainContent = configuredFooter ?? (configuredOnly ? '' : DEFAULT_APP_TITLE);
   const mainContentParts = mainContent === '' ? [] : mainContent.split('|');
 
   const mainContentRender = mainContentParts.map((text, index) => (
@@ -143,15 +128,6 @@ function Footer({ className, startupConfig, configuredOnly = false }: FooterProp
       <div
         className={
           className ??
-          /* The disclaimer is the least important text on the landing page and
-             sat in `text-primary`, the same weight as the greeting above it.
-             `text-muted` is the quietest text token that still clears AA for
-             12px copy on `bg-presentation` — 5.11:1 on white, 7.93:1 on the dark
-             canvas — and the contrast modes collapse every text token to pure
-             black or white, so they stay at 21:1. The links keep the same colour
-             rather than the brighter `text-secondary`: the underline carries the
-             affordance, and a link that outshines its own sentence puts the
-             emphasis back where this change takes it from. */
           'text-text-muted absolute right-0 bottom-0 left-0 hidden items-center justify-center gap-2 px-2 py-2 text-center text-xs sm:flex md:px-15'
         }
       >

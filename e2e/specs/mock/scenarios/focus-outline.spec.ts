@@ -3,16 +3,7 @@ import type { Page } from '@playwright/test';
 import { clickHouseTheme } from '../../../../packages/client/src/theme/themes/clickhouse';
 import { NEW_CHAT_PATH, isTransparentColor } from '../helpers';
 
-/**
- * The app-wide keyboard focus outline and the shared primitives' focus ring, the `focus-outline`
- * and `focus-control` theme roles. The default light and dark themes draw the outline in black and
- * white and the ring in their primary ink, a theme definition that names only its own
- * `ring-primary` draws the outline in that ring, one that leaves the ring to the default keeps
- * black and white, one that names the roles draws both in them, and the contrast modes keep their
- * heavier outline. The probes are bare buttons reached with Tab, so nothing but the global rule
- * and the primitives' ring classes styles them.
- */
-
+/** Compara o foco global e o dos controles com e sem personalização e em alto contraste. */
 type Appearance = 'light' | 'dark' | 'high-contrast-light' | 'high-contrast-dark';
 type Outline = { color: string; style: string; width: string; offset: string };
 
@@ -59,7 +50,7 @@ const FOCUS_RING_SIZE_THEME = {
   },
 } as const;
 
-/** Leaves `rgb-ring-primary` to the default, which resolves to a gray too dim for a dark surface. */
+/** O tema define o acento e deixa o foco a cargo da paleta padrão. */
 const RINGLESS_THEME = {
   version: 1,
   name: 'e2e-ringless',
@@ -181,15 +172,15 @@ const CASES: Array<{
 }> = [
   {
     title:
-      'the default light theme keeps its black focus outline @scenario:focus-outline-default-light-unchanged',
+      'o tema claro usa o vermelho do corvo no foco @scenario:focus-outline-default-light-unchanged',
     appearance: 'light',
-    expected: outline('rgb(0, 0, 0)'),
+    expected: outline('rgb(174, 48, 35)'),
   },
   {
     title:
-      'the default dark theme keeps its white focus outline @scenario:focus-outline-default-dark-unchanged',
+      'o tema escuro usa o vermelho claro no foco @scenario:focus-outline-default-dark-unchanged',
     appearance: 'dark',
-    expected: outline('rgb(255, 255, 255)'),
+    expected: outline('rgb(255, 131, 112)'),
   },
   {
     title:
@@ -207,10 +198,10 @@ const CASES: Array<{
   },
   {
     title:
-      'a dark theme that leaves the ring to the default keeps the white focus outline @scenario:focus-outline-ringless-theme-keeps-default',
+      'o tema escuro sem cor de foco herda o vermelho claro @scenario:focus-outline-ringless-theme-keeps-default',
     appearance: 'dark',
     definition: RINGLESS_THEME,
-    expected: outline('rgb(255, 255, 255)'),
+    expected: outline('rgb(255, 131, 112)'),
   },
   {
     title:
@@ -257,8 +248,8 @@ test.describe('keyboard focus outline', () => {
     page,
   }) => {
     const expected: Record<'light' | 'dark', Outline> = {
-      light: { color: 'rgb(0, 0, 0)', style: 'solid', width: '3px', offset: '1px' },
-      dark: { color: 'rgb(255, 255, 255)', style: 'solid', width: '4px', offset: '0px' },
+      light: { color: 'rgb(174, 48, 35)', style: 'solid', width: '3px', offset: '1px' },
+      dark: { color: 'rgb(255, 131, 112)', style: 'solid', width: '4px', offset: '0px' },
     };
     for (const mode of ['light', 'dark'] as const) {
       const modePage = mode === 'light' ? page : await page.context().newPage();
@@ -277,15 +268,15 @@ test.describe('keyboard focus outline', () => {
   }> = [
     {
       title:
-        'the default light theme keeps its primitives ring in the primary ink @scenario:focus-control-default-light-unchanged',
+        'os controles usam o foco vermelho no tema claro @scenario:focus-control-default-light-unchanged',
       appearance: 'light',
-      ring: 'rgb(33, 33, 33)',
+      ring: 'rgb(174, 48, 35)',
     },
     {
       title:
-        'the default dark theme keeps its primitives ring in the primary ink @scenario:focus-control-default-dark-unchanged',
+        'os controles usam o foco vermelho no tema escuro @scenario:focus-control-default-dark-unchanged',
       appearance: 'dark',
-      ring: 'rgb(236, 236, 236)',
+      ring: 'rgb(255, 131, 112)',
     },
     {
       title:

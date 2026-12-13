@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <base href="/" />
-    <meta name="theme-color" content="#171717" />
+    <meta name="theme-color" content="#18120f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta
       name="description"
-      content="LibreChat - An open source chat application with support for multiple AI models"
+      content="Zero Chat - An open source chat application with support for multiple AI models"
     />
-    <title>LibreChat</title>
+    <title>Zero Chat</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon-180x180.png" />
@@ -137,13 +137,8 @@
           dark = theme === 'dark';
           contrast = false;
         } else {
-          /* `system`, and anything unset or unrecognised, which ThemeProvider also
-           * resolves as `system`. The OS decides the scheme and the contrast, and
-           * a contrast request moves the dark canvas to pure black, so keying off
-           * the scheme alone would flash #0d0d0d behind the black palette.
-           * The three contrast queries mirror ThemeProvider's `CONTRAST_QUERIES`:
-           * a Windows Contrast Theme reports `forced-colors: active` with
-           * `prefers-contrast: custom`, never `more`. */
+          /* Os modos automáticos acompanham as três consultas do ThemeProvider.
+           * No Windows, o alto contraste pode combinar forced-colors e contraste custom. */
           dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
           contrast = [
             '(prefers-contrast: more)',
@@ -153,7 +148,11 @@
             return window.matchMedia(query).matches;
           });
         }
-        let backgroundColor = dark ? (contrast ? '#000000' : '#0d0d0d') : '#ffffff';
+        let backgroundColor = contrast
+          ? dark
+            ? '#000000'
+            : '#ffffff'
+          : 'rgb(var(--surface-canvas))';
         const root = document.documentElement;
         root.classList.add(dark ? 'dark' : 'light');
 
@@ -273,7 +272,7 @@
             background-color: ${backgroundColor};
             /* The theme's own text role (a deployment theme sets it on the root above); the
              * fallback is the default palette's value, for a stylesheet that has not loaded. */
-            color: rgb(var(--text-primary, ${dark ? '236 236 236' : '33 33 33'}));
+            color: rgb(var(--text-primary, ${dark ? '254 239 214' : '33 25 20'}));
           }
         `;
         document.head.appendChild(loadingContainerStyle);

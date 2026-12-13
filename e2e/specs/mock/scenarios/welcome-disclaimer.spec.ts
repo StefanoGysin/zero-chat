@@ -4,17 +4,8 @@ import type { Page } from '@playwright/test';
 import { getE2EUser } from '../../../setup/user';
 import { deleteConversations, deleteMessagesByConversation, seedConversations } from '../db';
 
-/**
- * The model disclaimer belongs to the welcome screen, where it is first read. It
- * used to repeat under the composer in every conversation, and it carried
- * `text-primary`, the weight of the greeting above it.
- *
- * The footer is hidden below `sm`, so both scenarios run on the desktop
- * projects and skip the mobile one.
- */
-
-const DISCLAIMER = 'a[href="https://librechat.ai"]';
-/** WCAG AA for body text; the disclaimer renders at 12px. */
+/** O rodapé padrão só aparece na abertura em telas a partir de sm. A marca a 12 px exige contraste AA. */
+const BRAND = 'div.text-text-muted.text-xs > span:text-is("Zero Chat")';
 const AA_CONTRAST = 4.5;
 
 const skipBelowSm = (page: Page) => {
@@ -28,12 +19,8 @@ async function seedConversation(title: string) {
   return conversationId;
 }
 
-async function contrastOfDisclaimer(page: Page): Promise<number> {
-  return page.evaluate((selector) => {
-    const link = document.querySelector<HTMLElement>(selector);
-    if (!link) {
-      throw new Error('the disclaimer is not rendered');
-    }
+async function contrastOfBrand(page: Page): Promise<number> {
+  return page.locator(BRAND).evaluate((label) => {
     const parse = (value: string): [number, number, number] => {
       const parts = value.match(/[\d.]+/g);
       if (!parts || parts.length < 3) {
@@ -49,7 +36,7 @@ async function contrastOfDisclaimer(page: Page): Promise<number> {
       return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
     };
     /** The bar itself paints nothing; walk up to whatever fills behind it. */
-    let node: HTMLElement | null = link;
+    let node: HTMLElement | null = label;
     let background = 'rgba(0, 0, 0, 0)';
     while (node) {
       const painted = getComputedStyle(node).backgroundColor;
@@ -59,16 +46,16 @@ async function contrastOfDisclaimer(page: Page): Promise<number> {
       }
       node = node.parentElement;
     }
-    const foreground = luminance(parse(getComputedStyle(link).color));
+    const foreground = luminance(parse(getComputedStyle(label).color));
     const behind = luminance(parse(background));
     const lighter = Math.max(foreground, behind);
     const darker = Math.min(foreground, behind);
     return (lighter + 0.05) / (darker + 0.05);
-  }, DISCLAIMER);
+  });
 }
 
 test.describe('welcome screen disclaimer', () => {
-  test('the disclaimer stays on the welcome screen and leaves the conversation @scenario:welcome-screen-disclaimer-only', async ({
+  test('a marca aparece na abertura e sai ao iniciar a conversa @scenario:welcome-screen-disclaimer-only', async ({
     page,
   }) => {
     skipBelowSm(page);
@@ -76,28 +63,28 @@ test.describe('welcome screen disclaimer', () => {
 
     try {
       await page.goto('/c/new', { timeout: 10000 });
-      await expect(page.locator(DISCLAIMER)).toBeVisible();
+      await expect(page.locator(BRAND)).toBeVisible();
 
       await page.goto(`/c/${conversationId}`, { timeout: 10000 });
       await expect(page.getByRole('textbox', { name: 'Message input' })).toBeVisible();
-      await expect(page.locator(DISCLAIMER)).toHaveCount(0);
+      await expect(page.locator(BRAND)).toHaveCount(0);
 
       await page.goto('/c/new', { timeout: 10000 });
-      await expect(page.locator(DISCLAIMER)).toBeVisible();
+      await expect(page.locator(BRAND)).toBeVisible();
     } finally {
       await deleteMessagesByConversation([conversationId]);
       await deleteConversations([conversationId]);
     }
   });
 
-  test('the muted disclaimer still clears AA contrast @scenario:welcome-disclaimer-readable-while-muted', async ({
+  test('o rodapé discreto mantém o contraste AA @scenario:welcome-disclaimer-readable-while-muted', async ({
     page,
   }) => {
     skipBelowSm(page);
     await page.goto('/c/new', { timeout: 10000 });
-    await expect(page.locator(DISCLAIMER)).toBeVisible();
+    await expect(page.locator(BRAND)).toBeVisible();
 
-    const contrast = await contrastOfDisclaimer(page);
+    const contrast = await contrastOfBrand(page);
     expect(contrast).toBeGreaterThanOrEqual(AA_CONTRAST);
     /** Muted, not merely readable: the greeting's own weight is far above this. */
     expect(contrast).toBeLessThan(12);

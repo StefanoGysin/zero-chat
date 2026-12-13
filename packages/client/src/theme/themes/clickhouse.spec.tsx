@@ -123,10 +123,7 @@ const seriesTokens = Array.from(
 
 const statusHues = ['success', 'info', 'warning', 'error', 'neutral'] as const;
 
-/** Roles a reader would name as "the theme": if these match LibreChat's, the
- *  reference theme proves nothing. Light `surface-primary` is the one exception:
- *  Click UI's `background.default` and LibreChat's light canvas are both
- *  #ffffff, which the definition test asserts rather than hides. */
+/** A referência deve se distinguir da paleta padrão em todos estes papéis. */
 const divergentTokens: Array<keyof IThemeRGB> = [
   'rgb-surface-primary',
   'rgb-surface-secondary',
@@ -585,11 +582,10 @@ describe('clickhouse theme definition', () => {
   it.each(modes)('repaints the %s canvas, text, border and accent roles', (mode) => {
     const clickHouse = resolveTheme(clickHouseTheme, mode);
     const libreChat = resolveTheme(libreChatTheme, mode);
-    const expectedShared = mode === 'light' ? ['rgb-surface-primary'] : [];
 
     expect(
       divergentTokens.filter((token) => clickHouse.colors[token] === libreChat.colors[token]),
-    ).toEqual(expectedShared);
+    ).toEqual([]);
     expect(clickHouse.appearance.controlRadius).not.toBe(defaultAppearance.controlRadius);
     expect(clickHouse.appearance.surfaceRadius).not.toBe(defaultAppearance.surfaceRadius);
     expect(clickHouse.appearance.largeSurfaceRadius).not.toBe(defaultAppearance.largeSurfaceRadius);

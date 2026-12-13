@@ -3,11 +3,7 @@ import type { Locator, Page } from '@playwright/test';
 import { clickHouseTheme } from '../../../../packages/client/src/theme/themes/clickhouse';
 import { NEW_CHAT_PATH } from '../helpers';
 
-/**
- * The shared switch reads its track size and its knob from theme roles. Click UI draws a 32x16
- * track with a 12px knob that is white in light mode and `#151515` in dark; LibreChat's own switch
- * is 44x24 with a 20px knob on `surface-primary`, and stays that way without a theme.
- */
+/** Compara a geometria e a cor do botão do interruptor nos temas padrão e ClickHouse. */
 test.describe.configure({ timeout: 120_000 });
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -107,8 +103,8 @@ test.describe('theme switch', () => {
   }) => {
     await installThemeBridge(page);
     for (const [mode, surface] of [
-      ['light', 'rgb(255, 255, 255)'],
-      ['dark', 'rgb(13, 13, 13)'],
+      ['light', 'rgb(255, 245, 226)'],
+      ['dark', 'rgb(255, 245, 226)'],
     ] as Array<[Mode, string]>) {
       const control = await settingsSwitch(page, 'default', mode);
 

@@ -4,17 +4,7 @@ import { getE2EUser } from '../../../setup/user';
 import { deleteConversations, deleteMessagesByConversation, seedConversations } from '../db';
 import { expect, test } from '../fixtures';
 
-/**
- * The generic model disclaimer belongs to the welcome screen. A deployment's own
- * footer is different content: an operator who sets `customFooter` puts policy or
- * branding there, and the authenticated chat is where it is read. Scoping the
- * disclaimer to the welcome screen must not take that configuration off the
- * conversation screen with it.
- *
- * The footer is hidden below `sm`, so this runs on the desktop viewport it
- * describes.
- */
-
+/** Confere a prioridade do rodapé configurado durante a conversa. */
 const CUSTOM_FOOTER = 'Operator policy footer';
 const CONVERSATION_TITLE = 'Configured footer';
 
@@ -48,7 +38,9 @@ test.describe('configured footer', () => {
 
       await page.goto('/c/new', { timeout: 10000 });
       await expect(page.getByText(CUSTOM_FOOTER)).toBeVisible();
-      /** The generic disclaimer is replaced by the operator's content, as before. */
+      await expect(
+        page.locator('div.text-text-muted.text-xs > span:text-is("Zero Chat")'),
+      ).toHaveCount(0);
       await expect(page.locator('a[href="https://librechat.ai"]')).toHaveCount(0);
 
       await page.goto(`/c/${conversationId}`, { timeout: 10000 });

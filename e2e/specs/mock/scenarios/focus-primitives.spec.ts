@@ -2,13 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { NEW_CHAT_PATH } from '../helpers';
 
-/**
- * The primitives that draw their own keyboard ring (Tabs, Table rows, Dropdown and its menu items)
- * name the `focus-control` role, which the bundled themes keep equal to the primary ink, and a
- * control that declares an outline utility keeps it in dark mode instead of losing it to the global
- * `.dark :focus-visible` rule.
- */
-
+/** O foco dos controles respeita as classes locais e o contorno global. */
 type Mode = 'light' | 'dark';
 
 type Check = 'role' | 'hidden' | 'utility' | 'global';
@@ -63,7 +57,7 @@ async function keyboardFocus(page: Page, classes: string) {
       outlineColor: style.outlineColor,
       ring: style.getPropertyValue('--tw-ring-color').trim(),
       focusControl: root.getPropertyValue('--focus-control').trim(),
-      textPrimary: root.getPropertyValue('--text-primary').trim(),
+      outline: root.getPropertyValue('--focus-outline').trim(),
     };
   });
 }
@@ -72,13 +66,13 @@ async function keyboardFocus(page: Page, classes: string) {
 const CASES: Array<{ title: string; mode: Mode; check: Check }> = [
   {
     title:
-      'the ring role equals the primary ink in the default light theme @scenario:focus-primitives-role-default-light',
+      'o foco dos controles segue o contorno global no tema claro @scenario:focus-primitives-role-default-light',
     mode: 'light',
     check: 'role',
   },
   {
     title:
-      'the ring role equals the primary ink in the default dark theme @scenario:focus-primitives-role-default-dark',
+      'o foco dos controles segue o contorno global no tema escuro @scenario:focus-primitives-role-default-dark',
     mode: 'dark',
     check: 'role',
   },
@@ -126,9 +120,9 @@ test.describe('primitives focus ring', () => {
       await openChat(page, mode);
 
       if (check === 'role') {
-        const { focusControl, textPrimary } = await keyboardFocus(page, RING_CLASSES);
+        const { focusControl, outline } = await keyboardFocus(page, RING_CLASSES);
         expect(focusControl).not.toBe('');
-        expect(focusControl).toBe(textPrimary);
+        expect(focusControl).toBe(outline);
         return;
       }
       if (check === 'hidden') {
@@ -138,12 +132,12 @@ test.describe('primitives focus ring', () => {
       if (check === 'utility') {
         const { outlineStyle, outlineColor } = await keyboardFocus(page, UTILITY_CLASSES);
         expect(outlineStyle).toBe('solid');
-        expect(outlineColor).toBe(mode === 'dark' ? 'rgb(89, 89, 89)' : 'rgb(153, 150, 150)');
+        expect(outlineColor).toBe(mode === 'dark' ? 'rgb(167, 142, 118)' : 'rgb(137, 113, 88)');
         return;
       }
       const { outlineStyle, outlineColor } = await keyboardFocus(page, '');
       expect(outlineStyle).toBe('solid');
-      expect(outlineColor).toBe(mode === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)');
+      expect(outlineColor).toBe(mode === 'dark' ? 'rgb(255, 131, 112)' : 'rgb(174, 48, 35)');
     });
   }
 });

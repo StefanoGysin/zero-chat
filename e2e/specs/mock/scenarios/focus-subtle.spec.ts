@@ -85,13 +85,13 @@ const CASES: Array<{ title: string; mode: Mode; definition?: { name: string }; e
       title:
         'the default light theme keeps the heavy border as its subtle focus ring @scenario:focus-subtle-default-light-unchanged',
       mode: 'light',
-      expected: 'rgb(153, 150, 150)',
+      expected: 'rgb(137, 113, 88)',
     },
     {
       title:
         'the default dark theme keeps the heavy border as its subtle focus ring @scenario:focus-subtle-default-dark-unchanged',
       mode: 'dark',
-      expected: 'rgb(89, 89, 89)',
+      expected: 'rgb(167, 142, 118)',
     },
     {
       title:

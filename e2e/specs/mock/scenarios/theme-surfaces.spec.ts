@@ -28,7 +28,7 @@ const WCAG_AA_NORMAL = 4.5;
 
 /** The literals the surfaces carried before they read the roles. */
 const DEFAULT_RADII = { control: '12px', surface: '16px', largeSurface: '24px' };
-const DEFAULT_LIGHT_PROSE_BODY = 'rgb(66, 66, 66)';
+const DEFAULT_LIGHT_PROSE_BODY = 'rgb(73, 58, 48)';
 
 /** `clickHouseTheme.appearance` in pixels: 0.25rem, 0.5rem and 0.75rem. */
 const CLICKHOUSE_RADII = { control: '4px', surface: '8px', largeSurface: '12px' };
@@ -282,7 +282,7 @@ test.describe('theme roles on prose, Settings, composer and model selector', () 
     }
   });
 
-  test('the dark Settings scrim paints the same black wash as before @scenario:settings-dark-scrim-unchanged', async ({
+  test('o fundo das configurações escurece sob uma camada de carvão @scenario:settings-dark-scrim-unchanged', async ({
     page,
   }) => {
     test.setTimeout(60000);
@@ -292,9 +292,10 @@ test.describe('theme roles on prose, Settings, composer and model selector', () 
     try {
       await openChat(page, conversationId, 'dark', false);
       const settings = await openSettings(page);
-      /** The old scrim was `bg-black` at `opacity-80`: black at 80% over the page. */
       expect(settings.scrim?.opacity).toBe('1');
-      expect(await toRgba(page, settings.scrim?.background ?? '')).toBe('rgba(0, 0, 0, 0.8)');
+      // A conversão do canvas arredonda os canais com alfa nas duas amostras.
+      const expected = await toRgba(page, 'rgba(9, 7, 6, 0.8)');
+      expect(await toRgba(page, settings.scrim?.background ?? '')).toBe(expected);
       await closeSettings(page);
     } finally {
       await deleteConversations([conversationId]);

@@ -226,7 +226,11 @@ test.describe('desktop rail', () => {
     await open(page, true, 6000);
     const rail = page.locator('aside [data-sidebar-labels]');
     const header = rail.locator('[data-sidebar-brand]').locator('..');
-    await expect(header.getByText('LibreChat')).toBeVisible();
+    await expect(header.getByText('Zero Chat', { exact: true })).toBeVisible();
+    const logo = header.locator('[data-sidebar-brand] img:visible');
+    await expect(logo).toHaveAttribute('src', 'assets/icon-192x192.png');
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveJSProperty('naturalWidth', 192);
     const close = header.getByTestId('close-sidebar-button');
     await expect(close).toBeVisible();
     const market = page.getByTestId('nav-agents-marketplace-button');

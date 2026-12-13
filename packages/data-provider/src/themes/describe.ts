@@ -169,11 +169,9 @@ export function describeThemeColors(
   });
 
   /**
-   * Same rule as `resolveTheme`: a theme that paints what the mark is measured
-   * against coordinated the `status-success-strong` the mark wore before it had
-   * a token, so it keeps that fill rather than taking LibreChat's stock blue.
-   * This adapter writes only the keys a theme names, so the inherited value
-   * arrives through `base`, the bundled palette for the mode being applied.
+   * No formato legado, a paleta do modo fornece a cor forte de sucesso
+   * quando o tema personaliza o entorno do selo e omite tanto a cor
+   * do selo quanto a de sucesso.
    */
   const ownsMarkSurroundings = MARK_NEIGHBOURHOOD.some((token) => colors[token] !== undefined);
   const inheritedSuccess =

@@ -1,17 +1,91 @@
-**/.circleci
-**/.editorconfig
-**/.dockerignore
-**/.git
-**/.DS_Store
-**/.vscode
-**/node_modules
+# O contexto também alimenta o Dockerfile.multi e a imagem do gateway.
+# Libere apenas entradas de compilação e de execução. Dados locais entram por montagem.
+**
+!LICENSE
+!package.json
+!package-lock.json
+!api/package.json
+!client/package.json
+!packages/api/package.json
+!packages/channel-gateway/package.json
+!packages/chat/package.json
+!packages/client/package.json
+!packages/data-provider/package.json
+!packages/data-schemas/package.json
+!packages/data-schemas/LICENSE
+!vendor/code/LICENSE
+!vendor/code/package.json
+!vendor/code/browser-enrollment-protocol.js
+!vendor/code/browser-enrollment-protocol.ts
+!vendor/code/generate.mjs
 
-# Specific patterns to ignore
-data-node
-meili_data*
-librechat*
-Dockerfile*
-docs
+# Servidor, modelos de e-mail e comandos de administração
+!api/app/**/*.js
+!api/app/clients/tools/manifest.json
+!api/cache/**/*.js
+!api/config/**/*.js
+!api/db/**/*.js
+!api/models/**/*.js
+!api/server/**/*.js
+!api/server/utils/emails/*.handlebars
+!api/strategies/**/*.js
+!api/utils/**/*.js
+!api/recover-file-embeddings.js
+!api/recover-skill-upload.js
+!config/*.js
+!skill/README.md
 
-# Ignore all hidden files
-.*
+# Pacotes compartilhados e gateway
+!scripts/typecheck.mts
+!packages/*/tsconfig.json
+!packages/*/tsconfig.build.json
+!packages/*/tsdown.config.mjs
+!packages/api/src/**/*.ts
+!packages/api/src/files/pdf-parser.cts
+!packages/api/src/channels/discord/locales/en.json
+!packages/api/openapi/agents.openapi.json
+!packages/channel-gateway/src/**/*.ts
+!packages/chat/src/**/*.ts
+!packages/chat/src/**/*.tsx
+!packages/chat/src/style.css
+!packages/client/src/**/*.ts
+!packages/client/src/**/*.tsx
+!packages/client/src/**/*.css
+!packages/client/src/locales/*/translation.json
+!packages/client/src/theme/themes/clickui.json
+!packages/client/src/theme/fonts/*.woff2
+!packages/client/src/theme/fonts/*-OFL.txt
+!packages/client/tailwind.preset.cjs
+!packages/client/tailwind.compat.cjs
+!packages/data-provider/src/**/*.ts
+!packages/data-schemas/src/**/*.ts
+
+# Aplicativo e arquivos públicos da PWA
+!client/index.html
+!client/tsconfig.json
+!client/vite.config.ts
+!client/postcss.config.cjs
+!client/tailwind.config.cjs
+!client/sw/heal.js
+!client/src/**/*.ts
+!client/src/**/*.tsx
+!client/src/**/*.js
+!client/src/**/*.jsx
+!client/src/**/*.css
+!client/src/locales/*/translation.json
+
+# As regras de fonte também alcançam filhos de diretórios excluídos.
+**/node_modules/**
+**/__tests__/**
+**/__fixtures__/**
+**/__mocks__/**
+**/__test-utils__/**
+**/test/**
+**/tests/**
+**/specs/**
+config/jest.config.js
+**/*.test.*
+**/*.spec.*
+
+# Toda a pasta é pública. Logos próprias podem ter subpastas e nomes como empresa.spec.png.
+!client/public/**

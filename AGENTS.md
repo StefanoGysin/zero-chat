@@ -1,5 +1,8 @@
 # LibreChat contributor and agent guidance
 
+Para trabalhar neste fork, leia [CLAUDE.md](CLAUDE.md). As orientações abaixo sobre `dev`,
+issues e pull requests se aplicam a contribuições ao LibreChat original.
+
 `AGENTS.md` is the repository's contributor guidance. Backend code lives in `packages/api`
 (TypeScript) and `packages/data-schemas` (database methods); `api` is legacy Express wiring.
 Shared API types and services live in `packages/data-provider`, and the React app lives in

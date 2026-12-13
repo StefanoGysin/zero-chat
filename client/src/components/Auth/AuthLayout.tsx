@@ -26,8 +26,8 @@ const SETTLED: ReadonlyArray<readonly [string, number]> = [
   ['reset-password', 18.75],
 ];
 const DEFAULT_REM = 22.5;
-/** The logo slot (`mt-6` and `h-10`) and the footer margins (`m-4`) around the card. */
-const CHROME_REM = 6;
+/** Reserva a altura da marca (mt-6 e h-24) e as margens do rodapé (m-4). */
+const CHROME_REM = 9.5;
 
 function AuthLayout({
   children,
@@ -97,11 +97,11 @@ function AuthLayout({
   };
 
   return (
-    <div className="bg-surface-primary relative flex min-h-screen flex-col">
+    <div className="bg-surface-canvas relative flex min-h-screen flex-col">
       <Banner />
       <BlinkAnimation active={isInitialLoading}>
-        <div className="mt-6 flex h-10 w-full items-center justify-center bg-cover px-4">
-          <Logo className="h-full w-full" titleFallback />
+        <div className="mt-6 flex h-24 w-full items-center justify-center px-4">
+          <Logo className="h-full max-w-full" wordmark />
         </div>
       </BlinkAnimation>
       <div className="absolute inset-s-0 bottom-0 md:m-4">
@@ -114,7 +114,7 @@ function AuthLayout({
       >
         <div
           className={cn(
-            'bg-surface-primary overflow-hidden px-6 py-4 sm:rounded-lg',
+            'overflow-hidden px-6 py-4 sm:rounded-lg',
             isTwoFactorSetup ? 'w-11/12 max-w-lg' : 'w-authPageWidth max-w-full sm:max-w-md',
           )}
         >

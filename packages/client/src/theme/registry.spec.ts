@@ -127,11 +127,11 @@ describe('theme registry', () => {
     expect(resolveTheme(theme, 'dark').colors['rgb-surface-code-body']).toBe('98 76 54');
   });
 
-  it('paints the default code pane white in light and gray-850 in dark', () => {
+  it('usa papel claro e carvão no corpo dos blocos de código', () => {
     expect(resolveTheme(libreChatTheme, 'light').colors['rgb-surface-code-body']).toBe(
-      '255 255 255',
+      '255 248 233',
     );
-    expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-surface-code-body']).toBe('23 23 23');
+    expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-surface-code-body']).toBe('48 41 35');
   });
 
   it('keeps the bundled code surfaces unchanged for the default appearances', () => {
@@ -214,12 +214,12 @@ describe('theme registry', () => {
     expect(resolved.colors['rgb-text-muted']).toBe('90 91 92');
   });
 
-  it('keeps prose links on the link role in light and on primary text in dark', () => {
+  it('usa a cor dos links no texto corrido dos dois temas', () => {
     expect(resolveTheme(libreChatTheme, 'light').colors['rgb-link-prose']).toBe(
       defaultTheme['rgb-link'],
     );
     expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-link-prose']).toBe(
-      darkTheme['rgb-text-primary'],
+      darkTheme['rgb-link'],
     );
   });
 
@@ -1220,11 +1220,12 @@ describe('theme registry', () => {
       modes,
     });
 
-    it('resolves every layer to the surface it followed before it had a name', () => {
+    it('resolve as camadas quando o tema omite as superfícies', () => {
       for (const mode of ['light', 'dark'] as const) {
         const { colors } = resolveTheme(layerTheme({}), mode);
-        layerRoleSources.forEach(([role, light, dark]) => {
-          expect([role, colors[role]]).toEqual([role, colors[mode === 'dark' ? dark : light]]);
+        const base = mode === 'dark' ? darkTheme : defaultTheme;
+        layerRoleSources.forEach(([role]) => {
+          expect([role, colors[role]]).toEqual([role, base[role]]);
         });
       }
     });
@@ -1278,11 +1279,13 @@ describe('theme registry', () => {
       modes,
     });
 
-    it('keeps fields clear and inked in the primary text by default', () => {
+    it('preenche campos por padrão e aceita transparência explícita', () => {
       for (const mode of ['light', 'dark'] as const) {
         const { colors, appearance } = resolveTheme(fieldTheme({}), mode);
         const base = mode === 'dark' ? darkTheme : defaultTheme;
-        expect(appearance.fieldFillStyle).toBe('transparent');
+        const custom = fieldTheme({ [mode]: { appearance: { fieldFillStyle: 'transparent' } } });
+        expect(resolveTheme(custom, mode).appearance.fieldFillStyle).toBe('transparent');
+        expect(appearance.fieldFillStyle).toBe('fill');
         expect(colors['rgb-field-text']).toBe(base['rgb-text-primary']);
         expect(colors['rgb-field-fill']).toBe(base['rgb-surface-primary']);
       }
@@ -1297,7 +1300,7 @@ describe('theme registry', () => {
       );
       expect(colors['rgb-field-text']).toBe('10 20 30');
       expect(colors['rgb-field-fill']).toBe('40 50 60');
-      expect(appearance.fieldFillStyle).toBe('transparent');
+      expect(appearance.fieldFillStyle).toBe('fill');
     });
 
     it('paints fields from their own roles when a theme names them', () => {
@@ -1790,8 +1793,8 @@ describe('theme registry', () => {
       'light',
     );
 
-    expect(light.colors['rgb-focus-outline']).toBe('0 0 0');
-    expect(light.colors['rgb-focus-control']).toBe(defaultTheme['rgb-text-primary']);
+    expect(light.colors['rgb-focus-outline']).toBe(defaultTheme['rgb-focus-outline']);
+    expect(light.colors['rgb-focus-control']).toBe(defaultTheme['rgb-focus-control']);
   });
 
   it('preserves explicit focus roles over the ring and ink they would follow', () => {
