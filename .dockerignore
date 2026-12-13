@@ -73,11 +73,6 @@
 !client/src/**/*.jsx
 !client/src/**/*.css
 !client/src/locales/*/translation.json
-!client/public/mcp-sandbox.html
-!client/public/robots.txt
-!client/public/assets/*.png
-!client/public/assets/*.svg
-!client/public/assets/*.webp
 
 # As regras de fonte também alcançam filhos de diretórios excluídos.
 **/node_modules/**
@@ -91,3 +86,6 @@
 config/jest.config.js
 **/*.test.*
 **/*.spec.*
+
+# Toda a pasta é pública. Logos próprias podem ter subpastas e nomes como empresa.spec.png.
+!client/public/**
