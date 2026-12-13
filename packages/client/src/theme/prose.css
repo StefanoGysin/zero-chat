@@ -282,10 +282,9 @@ html.high-contrast .markdown td:last-child {
 .prose :where(tfoot td):not(:where([class~='not-prose'] *)) {
   vertical-align: top;
 }
-/* Prose colours read the theme roles, so a theme definition repaints message
- * content. Each variable takes the role that reproduces the default palette
- * (body is `text-secondary`, #424242 in light). Links read `link-prose`, which is
- * `link` in light and `text-primary` in dark, where the default set renders them white. */
+/* Os links do Markdown usam a mesma variável nos dois modos. A definição
+ * versionada resolve a herança antes de aplicar o tema. No formato legado,
+ * sem link-prose explícito, vale a regra de cada modo em defaults.css. */
 .prose {
   --tw-prose-body: rgb(var(--text-secondary));
   --tw-prose-headings: rgb(var(--text-primary));

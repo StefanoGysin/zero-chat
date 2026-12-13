@@ -324,7 +324,7 @@ function MyComponent() {
 - `text-text-warning` - Warning text color
 - `text-text-destructive` - Destructive/error text color
 - `text-text-on-status` - Text color for strong status surfaces
-- `text-link-prose` - Os links em Markdown seguem a cor de `link` nas paletas padrão, vermelho fechado no tema claro e coral no escuro. Sem `rgb-link-prose`, prevalece o `rgb-link` personalizado. No escuro, se o tema omitir ambos, o link pode herdar o `rgb-text-primary` personalizado.
+- `text-link-prose` - Os links em Markdown usam vermelho fechado no tema claro e coral no escuro por padrão. Na definição versionada, se você omitir `rgb-link-prose`, os links herdam o `rgb-link` personalizado. No tema escuro, se omitir os dois, eles herdam `rgb-text-primary` quando essa cor estiver personalizada. No formato legado `themeRGB`, defina `rgb-link-prose` explicitamente nos dois temas. Sem essa definição, mudar apenas `rgb-link` altera os links em Markdown no tema claro e mantém o coral padrão no escuro.
 
 ### Surface Colors
 

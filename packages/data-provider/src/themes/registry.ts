@@ -886,15 +886,9 @@ export function resolveTheme(theme: ThemeDefinition, mode: ThemeMode): ResolvedT
         }
       : {};
   /**
-   * The verified mark was painted with `status-success-strong` until it earned
-   * its own token, so a theme that paints what the mark is measured against —
-   * the fill it used to wear, the check it carries, or the card it sits on —
-   * coordinated that green and cannot have named the blue. Dropping LibreChat's
-   * stock blue into such a palette puts an unchecked pairing on surfaces the
-   * theme chose; keeping the old fill preserves the relationship it did check.
-   * A theme that repaints anything else keeps the bundled default, and any
-   * theme takes the blue by naming the token, the way
-   * `rgb-surface-composer-hover` opts out of its own fallback.
+   * Temas que personalizam o entorno do selo podem contar com o contraste
+   * da cor forte de sucesso. Preserve essa combinação quando o tema não
+   * definir uma cor própria para o selo.
    */
   const ownsMarkSurroundings =
     customColors != null && MARK_NEIGHBOURHOOD.some((token) => customColors[token] !== undefined);
